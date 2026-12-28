@@ -1,0 +1,90 @@
+# Concert / match ends: a sharp burst of orders around one venue (VCA
+# stadium, Civil Lines) on top of normal city demand. Many orders compete
+# for the same nearby drivers in the same dispatch batch: this is where
+# batched assignment should differ most from greedy.
+name: flash_crowd
+seed: 42
+duration_minutes: 50
+warmup_minutes: 15
+start_hour: 21
+city:
+  name: Nagpur
+  bbox: [78.95, 21.05, 79.20, 21.25]
+drivers:
+  count: 1200
+  vehicle_mix:
+    2W: 0.45
+    3W: 0.30
+    TRUCK_S: 0.18
+    TRUCK_L: 0.07
+  ping_interval_s: 3
+  acceptance_base: 0.85
+  acceptance_eta_scale_s: 1800
+  no_response_prob: 0.05
+  response_delay_min_s: 2
+  response_delay_max_s: 8
+  park_prob: 0.5
+  wander_radius_m: 3000
+  hotspot_bias: 0.5
+  surge_chase_prob: 0.3
+  pickup_dwell_s: 60
+demand:
+  orders_per_min: 40
+  uniform_share: 0.3
+  patience_mean_s: 150
+  trip_min_m: 1500
+  trip_max_m: 9000
+  vehicle_mix:
+    2W: 0.6
+    3W: 0.4
+  hotspots:
+    - name: VCA Stadium (Civil Lines)
+      lat: 21.1522
+      lng: 79.0727
+      weight: 12
+      radius_m: 500
+    - name: Sitabuldi Market
+      lat: 21.1458
+      lng: 79.0882
+      weight: 3
+      radius_m: 900
+    - name: Nagpur Railway Station
+      lat: 21.1527
+      lng: 79.0880
+      weight: 2.5
+      radius_m: 600
+    - name: Itwari Wholesale Market
+      lat: 21.1530
+      lng: 79.1120
+      weight: 2.5
+      radius_m: 900
+    - name: Gandhibagh
+      lat: 21.1480
+      lng: 79.1050
+      weight: 1.5
+      radius_m: 700
+    - name: MIDC Hingna Industrial Area
+      lat: 21.1050
+      lng: 78.9800
+      weight: 2
+      radius_m: 1500
+    - name: Kalamna Market Yard
+      lat: 21.1700
+      lng: 79.1450
+      weight: 1.5
+      radius_m: 900
+    - name: Dharampeth
+      lat: 21.1390
+      lng: 79.0640
+      weight: 1
+      radius_m: 900
+    - name: Wardhaman Nagar
+      lat: 21.1500
+      lng: 79.1350
+      weight: 1
+      radius_m: 900
+events:
+  - name: event_exit
+    start_min: 20
+    end_min: 35
+    demand_factor: 3.0

@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: swiftdispatch
+    static_configs:
+      - targets:
+          - location-svc:8081
+          - dispatch-svc:8082
+          - order-svc:8083
+          - pricing-svc:8084
+          - ops-gateway:8085
+          - history-writer:8086
+  - job_name: swiftdispatch-scale
+    static_configs:
+      - targets: [dispatch-svc-2:8082]

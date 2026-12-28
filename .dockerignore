@@ -1,0 +1,5 @@
+.git
+out
+web/node_modules
+web/dist
+infra/osrm/data
